@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>도장이 비서</title>
-<meta name="claude:search" content="A Korean office-worker companion page: a cartoon seal pup at a desk counts down to the end of the workday and changes pose for work, lunch and days off, or shows the person's own picture. The person tracks to-dos, a memo, money earned today, payday, annual leave, D-days, public holidays and a one-line daily log. Navy, snow white and stamp red. Also: 퇴근 카운트다운, 월급 계산기, 연차 관리, desktop pet.">
+<title>강아지 비서</title>
+<meta name="claude:search" content="A Korean office-worker companion page: a cartoon white Pomeranian at a desk counts down to the end of the workday and changes pose for work, lunch and days off, or shows the person's own picture. The person tracks to-dos, a memo, money earned today, payday, annual leave, D-days, public holidays and a one-line daily log. Navy, snow white and red. Also: 퇴근 카운트다운, 월급 계산기, 연차 관리, desktop pet.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=Jua&display=swap">
 <style>
@@ -29,7 +29,7 @@ header p{color:#d3e4f2}
 #hero button{background:#fff;color:#10243c;border-color:#fff}
 #scene{position:relative;align-self:end}
 #scene svg{display:block;width:100%;height:auto;cursor:pointer}
-.say{position:absolute;left:50%;top:5%;transform:translateX(-50%);background:#fff;color:#10243c;padding:10px 18px;border-radius:20px;font-size:20px;max-width:80%;text-align:center}
+.say{position:absolute;left:50%;top:1%;transform:translateX(-50%);background:#fff;color:#10243c;padding:10px 18px;border-radius:20px;font-size:20px;max-width:80%;text-align:center}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 button,input,select,textarea{font:inherit;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;max-width:100%}
 button{cursor:pointer;font-weight:600}
@@ -69,6 +69,7 @@ svg[data-p=work] .fl,svg[data-p=over] .fl{animation:ty .32s ease-in-out infinite
 @keyframes ty{to{transform:translateY(-6px)}}
 .snow g{animation:fall 9s linear infinite}@keyframes fall{from{transform:translateY(-260px)}to{transform:translateY(0)}}
 .poke{animation:po .45s ease}@keyframes po{40%{transform:translateY(-10px)}}
+svg[data-s=luck] .toy,svg[data-img="1"] .toy{display:none}
 svg[data-img="1"] #pet,svg[data-img="1"]>.s{display:none!important}
 .pics label{border:1px dashed var(--dim);border-radius:12px;padding:12px;background:var(--field);cursor:pointer}.pics img{display:block;width:100%;height:110px;object-fit:contain;margin-bottom:8px}.pics input{font-size:14px;padding:6px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -78,7 +79,7 @@ svg[data-img="1"] #pet,svg[data-img="1"]>.s{display:none!important}
 <body>
 <header><div class="in">
   <div id="hero">
-    <h1 id="title">도장이 비서</h1>
+    <h1 id="title">강아지 비서</h1>
     <p id="today"></p>
     <p id="lead">불러오는 중이에요</p>
     <div id="count" class="big">--:--:--</div>
@@ -87,37 +88,40 @@ svg[data-img="1"] #pet,svg[data-img="1"]>.s{display:none!important}
     <div class="row"><button id="ot" hidden>야근 시작</button><button id="pip" hidden>작은 카드 띄우기</button></div>
   </div>
   <div id="scene">
-    <svg id="art" viewBox="0 0 600 440" role="img" aria-label="책상 앞에 앉은 아기 물범 도장이" data-p="work">
+    <svg id="art" viewBox="0 -40 600 480" role="img" aria-label="책상 앞에 앉은 하얀 포메라니안" data-p="work">
       <defs><clipPath id="win"><rect x="60" y="34" width="480" height="250" rx="14"/></clipPath>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="sk1" stop-color="#7fc4ea"/><stop id="sk2" offset="1" stop-color="#d9f0fa"/></linearGradient>
-      <clipPath id="bd"><path id="bp" d="M150 440C140 330 165 170 300 166C435 170 460 330 450 440Z"/></clipPath></defs>
+      <clipPath id="bd"><path d="M446 410A25 25 0 0 1 440 449A25 25 0 0 1 423 486A25 25 0 0 1 396 516A25 25 0 0 1 361 537A26 26 0 0 1 321 549A26 26 0 0 1 279 549A26 26 0 0 1 239 537A25 25 0 0 1 204 516A25 25 0 0 1 177 486A25 25 0 0 1 160 449A25 25 0 0 1 154 410A25 25 0 0 1 160 371A25 25 0 0 1 177 334A25 25 0 0 1 204 304A25 25 0 0 1 239 283A26 26 0 0 1 279 271A26 26 0 0 1 321 271A26 26 0 0 1 361 283A25 25 0 0 1 396 304A25 25 0 0 1 423 334A25 25 0 0 1 440 371A25 25 0 0 1 446 410Z"/></clipPath><clipPath id="hd"><path d="M419 210A20 20 0 0 1 407 240A22 22 0 0 1 384 266A23 23 0 0 1 351 285A24 24 0 0 1 313 293A24 24 0 0 1 274 292A24 24 0 0 1 237 279A23 23 0 0 1 207 258A21 21 0 0 1 188 230A20 20 0 0 1 180 199A20 20 0 0 1 186 167A21 21 0 0 1 203 138A22 22 0 0 1 232 115A24 24 0 0 1 268 102A24 24 0 0 1 307 98A24 24 0 0 1 345 105A23 23 0 0 1 379 122A22 22 0 0 1 404 147A21 21 0 0 1 418 177A20 20 0 0 1 419 210Z"/></clipPath>
+      <g id="grin"><path d="M264 240q36 10 72 0q-4 44-36 44t-36-44Z" fill="#3a1f22"/><path d="M280 264q20-14 40 0q0 26-20 26t-20-26Z" fill="#f08a9b"/><path d="M300 262v14" stroke="#d3687c" stroke-width="3" stroke-linecap="round"/></g></defs>
       <g clip-path="url(#win)"><rect x="60" y="34" width="480" height="250" fill="url(#sky)"/>
         <path d="M60 210h46v-50h52v70h38v-96h58v130h40v-80h60v60h36v-104h50v120h40v-60h60v150H60Z" fill="#5d8fb5" opacity=".55"/>
         <path d="M60 250h70v-46h60v60h170v-40h70v30h110v60H60Z" fill="#2f628c"/>
         <g class="s snow" fill="#fff"><g id="flakes"></g></g></g>
       <rect x="60" y="34" width="480" height="250" rx="14" fill="none" stroke="#eaf4fa" stroke-width="12"/><path d="M44 288h512v14H44Z" fill="#cfe2ee"/>
       <g id="pet"><g class="body">
-        <use href="#bp" fill="#dbe7ee"/>
-        <g clip-path="url(#bd)"><path d="M360 150C480 200 480 330 470 450H380C420 340 420 230 360 150Z" fill="#b4c9d6"/><path d="M225 330Q300 290 375 330L390 450H210Z" fill="#f6fafc"/>
-          <g fill="#9fb8c8"><circle cx="300" cy="190" r="8"/><circle cx="280" cy="200" r="5"/><circle cx="321" cy="199" r="5"/></g></g>
-        <g fill="#10243c"><g class="s open"><circle cx="246" cy="248" r="17"/><circle cx="354" cy="248" r="17"/><g fill="#fff"><circle cx="252" cy="241" r="6"/><circle cx="360" cy="241" r="6"/></g></g>
-          <g class="s droop"><path d="M228 248h36a18 18 0 0 1-36 0ZM336 248h36a18 18 0 0 1-36 0Z"/></g></g>
-        <g fill="none" stroke="#10243c" stroke-width="6" stroke-linecap="round"><path class="s happy" d="M230 254q16-20 32 0M338 254q16-20 32 0"/><path class="s shut" d="M230 246q16 14 32 0M338 246q16 14 32 0"/>
-          <path d="M226 218l18-6M374 218l-18-6" stroke-width="5"/></g>
-        <g fill="#f29a9a" opacity=".7"><ellipse cx="216" cy="280" rx="17" ry="9"/><ellipse cx="384" cy="280" rx="17" ry="9"/></g>
-        <circle cx="282" cy="284" r="24" fill="#fff"/><circle cx="318" cy="284" r="24" fill="#fff"/><path d="M285 262h30q0 18-15 20-15-2-15-20Z" fill="#10243c"/>
-        <path d="M300 280v10M286 300q14 9 28 0" stroke="#10243c" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <g stroke="#6f8ba0" stroke-width="3" stroke-linecap="round"><path d="M262 284l-34-6M262 293l-32 6M338 284l34-6M338 293l32 6"/></g>
-        <path d="M284 322h32l-8 18 14 60h-44l14-60Z" fill="#c92a2a"/><path d="M308 340l14 60h-16Z" fill="#961c1c"/>
-        <g class="s santa"><path d="M206 190Q240 84 372 100Q352 122 384 176Z" fill="#c92a2a"/><path d="M340 104Q352 122 384 176L340 180Z" fill="#961c1c"/><circle cx="378" cy="106" r="20" fill="#fff"/><rect x="194" y="172" width="206" height="30" rx="15" fill="#fff"/></g>
+        <path d="M446 410A25 25 0 0 1 440 449A25 25 0 0 1 423 486A25 25 0 0 1 396 516A25 25 0 0 1 361 537A26 26 0 0 1 321 549A26 26 0 0 1 279 549A26 26 0 0 1 239 537A25 25 0 0 1 204 516A25 25 0 0 1 177 486A25 25 0 0 1 160 449A25 25 0 0 1 154 410A25 25 0 0 1 160 371A25 25 0 0 1 177 334A25 25 0 0 1 204 304A25 25 0 0 1 239 283A26 26 0 0 1 279 271A26 26 0 0 1 321 271A26 26 0 0 1 361 283A25 25 0 0 1 396 304A25 25 0 0 1 423 334A25 25 0 0 1 440 371A25 25 0 0 1 446 410Z" fill="#f1ece2"/><g clip-path="url(#bd)"><path d="M356 270C470 290 470 370 460 450H384C414 380 404 320 356 270Z" fill="#d5cfc6"/></g><path d="M374 336A20 20 0 0 1 366 367A21 21 0 0 1 342 390A22 22 0 0 1 309 402A22 22 0 0 1 274 398A21 21 0 0 1 245 380A20 20 0 0 1 228 352A20 20 0 0 1 228 320A20 20 0 0 1 245 292A21 21 0 0 1 274 274A22 22 0 0 1 309 270A22 22 0 0 1 342 282A21 21 0 0 1 366 305A20 20 0 0 1 374 336Z" fill="#fffdf8"/>
+        <g transform="rotate(-3 300 280)">
+        <path d="M206 158Q176 96 200 84Q232 76 262 118Z" fill="#f1ece2"/><path d="M394 158Q424 96 400 84Q368 76 338 118Z" fill="#d5cfc6"/><path d="M212 134Q194 102 207 98Q226 96 242 116Z" fill="#dcbfae"/><path d="M388 134Q406 102 393 98Q374 96 358 116Z" fill="#c4a797"/>
+        <path d="M419 210A20 20 0 0 1 407 240A22 22 0 0 1 384 266A23 23 0 0 1 351 285A24 24 0 0 1 313 293A24 24 0 0 1 274 292A24 24 0 0 1 237 279A23 23 0 0 1 207 258A21 21 0 0 1 188 230A20 20 0 0 1 180 199A20 20 0 0 1 186 167A21 21 0 0 1 203 138A22 22 0 0 1 232 115A24 24 0 0 1 268 102A24 24 0 0 1 307 98A24 24 0 0 1 345 105A23 23 0 0 1 379 122A22 22 0 0 1 404 147A21 21 0 0 1 418 177A20 20 0 0 1 419 210Z" fill="#fbf7ef"/><g clip-path="url(#hd)"><path d="M372 90C420 130 420 260 350 300H440V90Z" fill="#dfd9cf"/><ellipse cx="292" cy="112" rx="74" ry="34" fill="#f6ead3"/></g>
+        <g fill="#f4a9a0" opacity=".55"><ellipse cx="222" cy="232" rx="17" ry="9"/><ellipse cx="378" cy="232" rx="17" ry="9"/></g>
+        <path d="M352 236A12 12 0 0 1 344 254A16 16 0 0 1 322 267A18 18 0 0 1 293 270A17 17 0 0 1 266 262A14 14 0 0 1 250 246A12 12 0 0 1 250 226A14 14 0 0 1 266 210A17 17 0 0 1 293 202A18 18 0 0 1 322 205A16 16 0 0 1 344 218A12 12 0 0 1 352 236Z" fill="#fff"/>
+        <g class="s open"><g fill="#2a1d1c"><circle cx="254" cy="204" r="14"/><circle cx="346" cy="204" r="14"/></g><g fill="#fff"><circle cx="259" cy="198" r="5"/><circle cx="351" cy="198" r="5"/></g><use href="#grin"/></g>
+        <g class="s happy"><path d="M239 208q15-20 30 0M331 208q15-20 30 0" fill="none" stroke="#2a1d1c" stroke-width="6" stroke-linecap="round"/><use href="#grin"/></g>
+        <g class="s droop"><path d="M238 202h32a16 16 0 0 1-32 0ZM330 202h32a16 16 0 0 1-32 0Z" fill="#2a1d1c"/><path d="M300 236v8M284 254q16-14 32 0" stroke="#2a1d1c" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+        <g class="s shut"><path d="M239 204q15 13 30 0M331 204q15 13 30 0" fill="none" stroke="#2a1d1c" stroke-width="6" stroke-linecap="round"/><path d="M300 236v8M284 246q8 9 16 0q8 9 16 0" stroke="#2a1d1c" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+        <path d="M282 220q0-10 18-10t18 10q0 16-18 18q-18-2-18-18Z" fill="#4b3231"/><path d="M290 216q8-4 14-1" stroke="#9a7a76" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g class="s santa" transform="translate(92 -22) scale(.7)"><path d="M206 190Q240 84 372 100Q352 122 384 176Z" fill="#c92a2a"/><path d="M340 104Q352 122 384 176L340 180Z" fill="#961c1c"/><circle cx="378" cy="106" r="20" fill="#fff"/><rect x="194" y="172" width="206" height="30" rx="15" fill="#fff"/></g>
+        </g>
+        <path d="M250 294Q300 330 350 294" fill="none" stroke="#7f8890" stroke-width="5" stroke-dasharray="1 8" stroke-linecap="round"/><path d="M284 314a8 8 0 0 0-8 12a8 8 0 0 0 8 12q4 0 6-4h20q2 4 6 4a8 8 0 0 0 8-12a8 8 0 0 0-8-12q-4 0-6 4h-20q-2-4-6-4Z" fill="#8d979f"/>
       </g>
       <g class="s rest"><path d="M130 440C140 350 460 350 470 440Z" fill="#c92a2a"/><path d="M330 372C430 380 460 410 470 440H380Z" fill="#961c1c"/><text x="420" y="170" font-size="44" font-family="Jua,sans-serif" fill="#fff" stroke="#14395f" stroke-width="7" paint-order="stroke">Zzz</text></g>
-      <g class="s bag"><path d="M440 352q0-32 32-32t32 32" fill="none" stroke="#5b3420" stroke-width="9"/><rect x="418" y="350" width="108" height="72" rx="10" fill="#9a5b34"/><path d="M418 378h108v44h-20V378Z" fill="#774223"/><rect x="462" y="370" width="20" height="16" rx="3" fill="#f4c95d"/><path d="M168 330q-70-40-76-88q42 0 96 56Z" fill="#dbe7ee"/></g>
+      <g class="s bag"><path d="M440 352q0-32 32-32t32 32" fill="none" stroke="#5b3420" stroke-width="9"/><rect x="418" y="350" width="108" height="72" rx="10" fill="#9a5b34"/><path d="M418 378h108v44h-20V378Z" fill="#774223"/><rect x="462" y="370" width="20" height="16" rx="3" fill="#f4c95d"/><path d="M190 350Q140 320 122 268" stroke="#e4ddd1" stroke-width="54" stroke-linecap="round" fill="none"/><path d="M190 346Q142 316 124 266" stroke="#fbf7ef" stroke-width="44" stroke-linecap="round" fill="none"/><g fill="#e9b3a6"><ellipse cx="124" cy="270" rx="10" ry="8"/><circle cx="110" cy="256" r="4.500"/><circle cx="122" cy="250" r="4.500"/><circle cx="135" cy="254" r="4.500"/></g></g>
       <g class="s luck"><path d="M96 352q-34 66 20 74h44q54-8 20-74Z" fill="#c92a2a"/><path d="M150 352h30q34 66-20 74h-22q34-20 12-74Z" fill="#961c1c"/><path d="M84 336q54 26 108 0l-14 26H98Z" fill="#f4c95d"/><text x="138" y="410" text-anchor="middle" font-size="34" font-family="Jua,sans-serif" fill="#f4c95d">복</text></g></g>
+      <g class="toy"><g fill="#8fd694"><circle cx="92" cy="346" r="22"/><ellipse cx="54" cy="372" rx="17" ry="11" transform="rotate(24 54 372)"/><ellipse cx="130" cy="372" rx="17" ry="11" transform="rotate(-24 130 372)"/><ellipse cx="68" cy="406" rx="16" ry="9"/><ellipse cx="116" cy="406" rx="16" ry="9"/></g><ellipse cx="92" cy="386" rx="33" ry="27" fill="#4fb84c"/><path d="M92 359a33 27 0 0 1 0 54q20-26 0-54Z" fill="#36953a"/><g fill="#1d4a24"><circle cx="84" cy="344" r="3"/><circle cx="100" cy="344" r="3"/></g></g>
       <image id="own" x="110" y="96" width="380" height="318" preserveAspectRatio="xMidYMax meet"/>
       <path d="M0 412h600v28H0Z" fill="#e2b37d"/><path d="M0 432h600v8H0Z" fill="#b98550"/>
       <g class="s work"><path d="M206 338h188l12 74H194Z" fill="#8199ac"/><path d="M344 338h50l12 74h-46Z" fill="#677f93"/><circle cx="300" cy="374" r="13" fill="#fff"/><path d="M180 406h240v10H180Z" fill="#c9d6e0"/>
-        <path class="fl" d="M172 410q-14-50 22-58q24 10 20 58Z" fill="#dbe7ee"/><path class="fl fr" d="M428 410q14-50-22-58q-24 10-20 58Z" fill="#b4c9d6"/>
+        <path class="fl" d="M172 410q-14-50 22-58q24 10 20 58Z" fill="#fbf7ef"/><path class="fl fr" d="M428 410q14-50-22-58q-24 10-20 58Z" fill="#dfd9cf"/>
         <path d="M478 366h46v36q0 10-10 10h-26q-10 0-10-10Z" fill="#fff"/><path d="M524 374q20 0 18 14t-20 12" fill="none" stroke="#fff" stroke-width="6"/></g>
       <g class="s lunch"><path d="M212 362h176q-4 50-54 50h-68q-50 0-54-50Z" fill="#c92a2a"/><path d="M340 362h48q-4 50-54 50h-20q26-14 26-50Z" fill="#961c1c"/><path d="M212 362q88-54 176 0Z" fill="#fff"/><path d="M262 344q34-30 70-4l24-16v34l-24-12q-36 18-70-2Z" fill="#f0885e"/><circle cx="280" cy="342" r="3" fill="#10243c"/><path d="M430 408L520 372M434 412L526 384" stroke="#5b3420" stroke-width="6" stroke-linecap="round"/></g>
     </svg>
@@ -154,8 +158,8 @@ svg[data-img="1"] #pet,svg[data-img="1"]>.s{display:none!important}
   <div class="days" id="days" role="group" aria-label="일하는 요일"></div>
   <div class="days"><label><input type="checkbox" id="s_season">눈 · 산타 모자 · 복주머니 꾸미기</label></div>
   <h3>내 캐릭터 넣기</h3>
-  <p class="sm dim" style="margin-bottom:12px">가지고 있는 그림을 고르면 도장이 대신 나와요. 배경이 투명한 PNG나 움직이는 GIF가 잘 어울려요. 기본 그림 하나만 넣어도 되고, 그림은 이 기기의 브라우저에만 저장돼요.</p>
-  <div class="f pics" id="pics"></div><button id="picR" style="margin-top:12px" hidden>도장이로 되돌리기</button>
+  <p class="sm dim" style="margin-bottom:12px">가지고 있는 그림을 고르면 강아지 대신 나와요. 배경이 투명한 PNG나 움직이는 GIF가 잘 어울려요. 기본 그림 하나만 넣어도 되고, 그림은 이 기기의 브라우저에만 저장돼요.</p>
+  <div class="f pics" id="pics"></div><button id="picR" style="margin-top:12px" hidden>강아지로 되돌리기</button>
   <h3>오늘만 시간 바꾸기</h3><div class="row"><input type="time" id="tS" aria-label="오늘 출근"><span>부터</span><input type="time" id="tE" aria-label="오늘 퇴근"><span>까지</span><button id="tR">원래대로</button></div>
   <p class="sm dim" style="margin-top:20px">공휴일은 2027년까지 들어 있어요. 임시공휴일은 ‘회사 휴무’로 넣어 주세요. 오늘 번 돈은 월급을 그 달의 근무일로 나눈 어림값이에요. 야간에 자정을 넘기는 근무는 지원하지 않아요.</p>
 </div></section>
@@ -165,7 +169,7 @@ svg[data-img="1"] #pet,svg[data-img="1"]>.s{display:none!important}
 {
 const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const HOL={"2026-01-01":"새해 첫날","2026-02-16":"설날 전날","2026-02-17":"설날","2026-02-18":"설날 다음날","2026-03-01":"삼일절","2026-03-02":"삼일절 대체공휴일","2026-05-01":"노동절","2026-05-05":"어린이날","2026-05-24":"부처님오신날","2026-05-25":"부처님오신날 대체공휴일","2026-06-03":"지방선거일","2026-06-06":"현충일","2026-07-17":"제헌절","2026-08-15":"광복절","2026-08-17":"광복절 대체공휴일","2026-09-24":"추석 전날","2026-09-25":"추석","2026-09-26":"추석 다음날","2026-10-03":"개천절","2026-10-05":"개천절 대체공휴일","2026-10-09":"한글날","2026-12-25":"성탄절","2027-01-01":"새해 첫날","2027-02-06":"설날 전날","2027-02-07":"설날","2027-02-08":"설날 다음날","2027-02-09":"설날 대체공휴일","2027-03-01":"삼일절","2027-05-01":"노동절","2027-05-03":"노동절 대체공휴일","2027-05-05":"어린이날","2027-05-13":"부처님오신날","2027-06-06":"현충일","2027-07-17":"제헌절","2027-07-19":"제헌절 대체공휴일","2027-08-15":"광복절","2027-08-16":"광복절 대체공휴일","2027-09-14":"추석 전날","2027-09-15":"추석","2027-09-16":"추석 다음날","2027-10-03":"개천절","2027-10-04":"개천절 대체공휴일","2027-10-09":"한글날","2027-10-11":"한글날 대체공휴일","2027-12-25":"성탄절","2027-12-27":"성탄절 대체공휴일"};
-const DEF={name:'도장이 비서',start:'09:00',end:'18:00',ls:'12:00',le:'13:00',days:[1,2,3,4,5],salary:0,payday:25,leave:15,lstart:'01-01',season:true,hide:false};
+const DEF={name:'강아지 비서',start:'09:00',end:'18:00',ls:'12:00',le:'13:00',days:[1,2,3,4,5],salary:0,payday:25,leave:15,lstart:'01-01',season:true,hide:false};
 const WD='일월화수목금토', KIND={full:'연차',am:'오전 반차',pm:'오후 반차',off:'회사 휴무',dday:'디데이'};
 const items=new Map(); let mode='', db=null, base='', ready=false;
 
@@ -260,7 +264,7 @@ async function shrink(f){const u=await read(f),i=new Image();i.src=u;await i.dec
 async function loadPics(){try{await idb(o=>{o.openCursor().onsuccess=e=>{const c=e.target.result;if(c){pics[c.key]=c.value;c.continue()}}});showPics()}catch{}}
 
 /* ---------- 매초 바뀌는 것 ---------- */
-const TALK={enter:['벌써 출근이네','오늘도 도장 꾹!'],work:['차근차근 해요','물 한 잔 마셔요','어깨 한번 펴요','잘하고 있어요'],lunch:['점심시간!','꼭꼭 씹어 먹어요'],tired:['집에 가고 싶어요','조금만 더!'],over:['야근 중이에요…','얼른 끝내고 가요'],off:['퇴근이다!','오늘도 수고했어요'],rest:['쉬는 날이에요','푹 자요'],before:['아직 잘 시간이에요','조금만 더 잘래요']};
+const TALK={enter:['벌써 출근이네','꼬리 살랑살랑, 시작해요'],work:['차근차근 해요','물 한 잔 마셔요','어깨 한번 펴요','잘하고 있어요, 멍!'],lunch:['점심시간!','꼭꼭 씹어 먹어요'],tired:['집에 가고 싶어요','곧 산책 시간이죠?'],over:['야근 중이에요…','얼른 끝내고 가요'],off:['퇴근이다!','산책 가요, 산책!'],rest:['쉬는 날이에요','푹 자요'],before:['아직 잘 시간이에요','조금만 더 잘래요']};
 let talk=0, lastP='', month0=null, cur='';
 const won=n=>S().hide?'•••,•••원':Math.floor(n).toLocaleString('ko-KR')+'원';
 const txt=(i,t)=>{if($(i).textContent!==t)$(i).textContent=t};
@@ -373,7 +377,7 @@ $('pics').onchange=async e=>{
   showPics();e.target.value='';
   try{await idb(o=>o.put(pics[k],k));toast('그림을 바꿨어요')}catch{toast('그림을 저장하지 못했어요. 창을 닫으면 사라져요.')}
 };
-$('picR').onclick=async()=>{const old={...pics},save=()=>idb(o=>{o.clear();for(const k in pics)o.put(pics[k],k)}).catch(()=>{});for(const k in pics)delete pics[k];showPics();await save();toast('도장이가 돌아왔어요',()=>{Object.assign(pics,old);showPics();save()})};
+$('picR').onclick=async()=>{const old={...pics},save=()=>idb(o=>{o.clear();for(const k in pics)o.put(pics[k],k)}).catch(()=>{});for(const k in pics)delete pics[k];showPics();await save();toast('강아지가 돌아왔어요',()=>{Object.assign(pics,old);showPics();save()})};
 $('days').innerHTML=[1,2,3,4,5,6,0].map(d=>`<label><input type="checkbox" id="w${d}">${WD[d]}</label>`).join('');
 $('fields').onchange=e=>{
   const f=FIELDS.find(x=>'s_'+x[0]===e.target.id), s=S(); let v=e.target.value, bad='';
