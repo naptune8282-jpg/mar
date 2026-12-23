@@ -73,6 +73,14 @@ svg[data-s=luck] .toy,svg[data-img="1"] .toy{display:none}
 svg[data-img="1"] #pet,svg[data-img="1"]>.s{display:none!important}
 .pics label{border:1px dashed var(--dim);border-radius:12px;padding:12px;background:var(--field);cursor:pointer}.pics img{display:block;width:100%;height:110px;object-fit:contain;margin-bottom:8px}.pics input{font-size:14px;padding:6px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* 바탕화면 앱(desktop/)의 강아지 창: 강아지와 말풍선만 남긴다 */
+#plate{display:none}
+.pet,.pet body{background:transparent;overflow:hidden;height:100%;user-select:none}
+.pet main,.pet #set,.pet #hero,.pet #note,.pet #toast,.pet .room{display:none!important}
+.pet header{background:none;overflow:visible}.pet header .in{display:block;padding:0;max-width:none}
+.pet #scene{height:100vh}.pet #scene svg{height:100%;pointer-events:none}.pet #scene svg *{pointer-events:auto}.pet .snow,.pet .snow *{pointer-events:none!important}
+.pet .say{font-size:clamp(13px,6vw,20px);padding:.35em .9em;top:1px;border:2px solid #14395f;white-space:nowrap;max-width:98%}
+.pet #plate{display:block;position:absolute;left:50%;bottom:0;transform:translateX(-50%);background:#14395f;color:#fff;border-radius:12px;padding:2px 12px;font:400 clamp(13px,6vw,20px)/1.4 Jua,"Malgun Gothic",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:680px){header .in,main{grid-template-columns:minmax(0,1fr)}header .in{gap:0}#hero{padding-bottom:12px}main{gap:40px}.say{font-size:18px}}
 </style>
 </head>
@@ -93,11 +101,11 @@ svg[data-img="1"] #pet,svg[data-img="1"]>.s{display:none!important}
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="sk1" stop-color="#7fc4ea"/><stop id="sk2" offset="1" stop-color="#d9f0fa"/></linearGradient>
       <clipPath id="bd"><path d="M446 410A25 25 0 0 1 440 449A25 25 0 0 1 423 486A25 25 0 0 1 396 516A25 25 0 0 1 361 537A26 26 0 0 1 321 549A26 26 0 0 1 279 549A26 26 0 0 1 239 537A25 25 0 0 1 204 516A25 25 0 0 1 177 486A25 25 0 0 1 160 449A25 25 0 0 1 154 410A25 25 0 0 1 160 371A25 25 0 0 1 177 334A25 25 0 0 1 204 304A25 25 0 0 1 239 283A26 26 0 0 1 279 271A26 26 0 0 1 321 271A26 26 0 0 1 361 283A25 25 0 0 1 396 304A25 25 0 0 1 423 334A25 25 0 0 1 440 371A25 25 0 0 1 446 410Z"/></clipPath><clipPath id="hd"><path d="M419 210A20 20 0 0 1 407 240A22 22 0 0 1 384 266A23 23 0 0 1 351 285A24 24 0 0 1 313 293A24 24 0 0 1 274 292A24 24 0 0 1 237 279A23 23 0 0 1 207 258A21 21 0 0 1 188 230A20 20 0 0 1 180 199A20 20 0 0 1 186 167A21 21 0 0 1 203 138A22 22 0 0 1 232 115A24 24 0 0 1 268 102A24 24 0 0 1 307 98A24 24 0 0 1 345 105A23 23 0 0 1 379 122A22 22 0 0 1 404 147A21 21 0 0 1 418 177A20 20 0 0 1 419 210Z"/></clipPath>
       <g id="grin"><path d="M264 240q36 10 72 0q-4 44-36 44t-36-44Z" fill="#3a1f22"/><path d="M280 264q20-14 40 0q0 26-20 26t-20-26Z" fill="#f08a9b"/><path d="M300 262v14" stroke="#d3687c" stroke-width="3" stroke-linecap="round"/></g></defs>
-      <g clip-path="url(#win)"><rect x="60" y="34" width="480" height="250" fill="url(#sky)"/>
+      <g clip-path="url(#win)"><g class="room"><rect x="60" y="34" width="480" height="250" fill="url(#sky)"/>
         <path d="M60 210h46v-50h52v70h38v-96h58v130h40v-80h60v60h36v-104h50v120h40v-60h60v150H60Z" fill="#5d8fb5" opacity=".55"/>
-        <path d="M60 250h70v-46h60v60h170v-40h70v30h110v60H60Z" fill="#2f628c"/>
+        <path d="M60 250h70v-46h60v60h170v-40h70v30h110v60H60Z" fill="#2f628c"/></g>
         <g class="s snow" fill="#fff"><g id="flakes"></g></g></g>
-      <rect x="60" y="34" width="480" height="250" rx="14" fill="none" stroke="#eaf4fa" stroke-width="12"/><path d="M44 288h512v14H44Z" fill="#cfe2ee"/>
+      <rect class="room" x="60" y="34" width="480" height="250" rx="14" fill="none" stroke="#eaf4fa" stroke-width="12"/><path class="room" d="M44 288h512v14H44Z" fill="#cfe2ee"/>
       <g id="pet"><g class="body">
         <path d="M446 410A25 25 0 0 1 440 449A25 25 0 0 1 423 486A25 25 0 0 1 396 516A25 25 0 0 1 361 537A26 26 0 0 1 321 549A26 26 0 0 1 279 549A26 26 0 0 1 239 537A25 25 0 0 1 204 516A25 25 0 0 1 177 486A25 25 0 0 1 160 449A25 25 0 0 1 154 410A25 25 0 0 1 160 371A25 25 0 0 1 177 334A25 25 0 0 1 204 304A25 25 0 0 1 239 283A26 26 0 0 1 279 271A26 26 0 0 1 321 271A26 26 0 0 1 361 283A25 25 0 0 1 396 304A25 25 0 0 1 423 334A25 25 0 0 1 440 371A25 25 0 0 1 446 410Z" fill="#f1ece2"/><g clip-path="url(#bd)"><path d="M356 270C470 290 470 370 460 450H384C414 380 404 320 356 270Z" fill="#d5cfc6"/></g><path d="M374 336A20 20 0 0 1 366 367A21 21 0 0 1 342 390A22 22 0 0 1 309 402A22 22 0 0 1 274 398A21 21 0 0 1 245 380A20 20 0 0 1 228 352A20 20 0 0 1 228 320A20 20 0 0 1 245 292A21 21 0 0 1 274 274A22 22 0 0 1 309 270A22 22 0 0 1 342 282A21 21 0 0 1 366 305A20 20 0 0 1 374 336Z" fill="#fffdf8"/>
         <g transform="rotate(-3 300 280)">
@@ -126,6 +134,7 @@ svg[data-img="1"] #pet,svg[data-img="1"]>.s{display:none!important}
       <g class="s lunch"><path d="M212 362h176q-4 50-54 50h-68q-50 0-54-50Z" fill="#c92a2a"/><path d="M340 362h48q-4 50-54 50h-20q26-14 26-50Z" fill="#961c1c"/><path d="M212 362q88-54 176 0Z" fill="#fff"/><path d="M262 344q34-30 70-4l24-16v34l-24-12q-36 18-70-2Z" fill="#f0885e"/><circle cx="280" cy="342" r="3" fill="#10243c"/><path d="M430 408L520 372M434 412L526 384" stroke="#5b3420" stroke-width="6" stroke-linecap="round"/></g>
     </svg>
     <div class="say" id="say" aria-live="polite">잠깐만요</div>
+    <div id="plate"></div>
   </div>
 </div></header>
 
@@ -171,6 +180,7 @@ const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c
 const HOL={"2026-01-01":"새해 첫날","2026-02-16":"설날 전날","2026-02-17":"설날","2026-02-18":"설날 다음날","2026-03-01":"삼일절","2026-03-02":"삼일절 대체공휴일","2026-05-01":"노동절","2026-05-05":"어린이날","2026-05-24":"부처님오신날","2026-05-25":"부처님오신날 대체공휴일","2026-06-03":"지방선거일","2026-06-06":"현충일","2026-07-17":"제헌절","2026-08-15":"광복절","2026-08-17":"광복절 대체공휴일","2026-09-24":"추석 전날","2026-09-25":"추석","2026-09-26":"추석 다음날","2026-10-03":"개천절","2026-10-05":"개천절 대체공휴일","2026-10-09":"한글날","2026-12-25":"성탄절","2027-01-01":"새해 첫날","2027-02-06":"설날 전날","2027-02-07":"설날","2027-02-08":"설날 다음날","2027-02-09":"설날 대체공휴일","2027-03-01":"삼일절","2027-05-01":"노동절","2027-05-03":"노동절 대체공휴일","2027-05-05":"어린이날","2027-05-13":"부처님오신날","2027-06-06":"현충일","2027-07-17":"제헌절","2027-07-19":"제헌절 대체공휴일","2027-08-15":"광복절","2027-08-16":"광복절 대체공휴일","2027-09-14":"추석 전날","2027-09-15":"추석","2027-09-16":"추석 다음날","2027-10-03":"개천절","2027-10-04":"개천절 대체공휴일","2027-10-09":"한글날","2027-10-11":"한글날 대체공휴일","2027-12-25":"성탄절","2027-12-27":"성탄절 대체공휴일"};
 const DEF={name:'강아지 비서',start:'09:00',end:'18:00',ls:'12:00',le:'13:00',days:[1,2,3,4,5],salary:0,payday:25,leave:15,lstart:'01-01',season:true,hide:false};
 const WD='일월화수목금토', KIND={full:'연차',am:'오전 반차',pm:'오후 반차',off:'회사 휴무',dday:'디데이'};
+const desk=window.desk||null, isPet=!!desk?.pet; if(isPet)document.documentElement.classList.add('pet');
 const items=new Map(); let mode='', db=null, base='', ready=false;
 
 /* ---------- 날짜 ---------- */
@@ -231,8 +241,14 @@ function open(){ready=true;$('app').inert=$('set').inert=false;draw()}
 function local(){
   if(mode)return;mode='local';
   try{for(const[k,v]of JSON.parse(localStorage.getItem(KEY)||'[]'))items.set(k,v)}catch{}
-  warn('지금은 이 브라우저에만 저장돼요.');open();
+  warn(desk?'이 PC에만 저장돼요.':'지금은 이 브라우저에만 저장돼요.');open();
 }
+/* 다른 창(강아지 창과 카드 창, 여러 탭)에서 바꾼 내용을 따라간다 */
+addEventListener('storage',e=>{
+  if(e.key===PKEY)return loadPics();
+  if(mode!=='local'||e.key!==KEY)return;
+  try{const n=JSON.parse(e.newValue||'[]');items.clear();for(const[k,v]of n)items.set(k,v);draw()}catch{}
+});
 async function connect(){
   if(!window.claude?.use)return local();
   const t=setTimeout(local,10000);
@@ -255,13 +271,14 @@ async function connect(){
 }
 
 /* ---------- 내 캐릭터 그림: 이 기기의 IndexedDB 에만 둔다 ---------- */
+const PKEY='dojangi-pics-v', ping=()=>{try{localStorage.setItem(PKEY,Date.now())}catch{}};
 const pics={}, SLOT={work:'work',enter:'work',over:'work',lunch:'lunch',tired:'tired',off:'off',rest:'rest',before:'rest'};
 const PIC=[['work','기본 · 근무'],['lunch','점심'],['tired','퇴근 직전'],['off','퇴근'],['rest','쉬는 날']];
 const idb=fn=>new Promise((ok,no)=>{const q=indexedDB.open('dojangi-pics',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onerror=()=>no(q.error);q.onsuccess=()=>{const t=q.result.transaction('p','readwrite');fn(t.objectStore('p'));t.oncomplete=()=>{q.result.close();ok()};t.onerror=t.onabort=()=>{q.result.close();no(t.error)}}});
 function showPics(){for(const[k]of PIC){const e=$('v_'+k);e.hidden=!pics[k];if(pics[k])e.src=pics[k]}$('picR').hidden=!Object.keys(pics).length;tick()}
 const read=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
 async function shrink(f){const u=await read(f),i=new Image();i.src=u;await i.decode();if(f.type==='image/gif'||(i.width<=900&&i.height<=900))return u;const k=900/Math.max(i.width,i.height),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/png')}
-async function loadPics(){try{await idb(o=>{o.openCursor().onsuccess=e=>{const c=e.target.result;if(c){pics[c.key]=c.value;c.continue()}}});showPics()}catch{}}
+async function loadPics(){try{await idb(o=>{for(const k in pics)delete pics[k];o.openCursor().onsuccess=e=>{const c=e.target.result;if(c){pics[c.key]=c.value;c.continue()}}});showPics()}catch{}}
 
 /* ---------- 매초 바뀌는 것 ---------- */
 const TALK={enter:['벌써 출근이네','꼬리 살랑살랑, 시작해요'],work:['차근차근 해요','물 한 잔 마셔요','어깨 한번 펴요','잘하고 있어요, 멍!'],lunch:['점심시간!','꼭꼭 씹어 먹어요'],tired:['집에 가고 싶어요','곧 산책 시간이죠?'],over:['야근 중이에요…','얼른 끝내고 가요'],off:['퇴근이다!','산책 가요, 산책!'],rest:['쉬는 날이에요','푹 자요'],before:['아직 잘 시간이에요','조금만 더 잘래요']};
@@ -286,6 +303,7 @@ function tick(){
   if(cur!==ymd(now)){const first=!cur;cur=ymd(now);month0=new Date(now.getFullYear(),now.getMonth(),1);if(!first&&ready)draw()}
   if(p!==lastP){lastP=p;talk=0}
   txt('title',s.name);
+  if(isPet)txt('plate',p==='off'||p==='rest'?v.count:v.lead.replace('점심 끝나고, ','')+' '+v.count);
   txt('today',now.getFullYear()+'년 '+nice(now)); txt('lead',v.lead); txt('count',v.count);
   $('prog').style.width=(i.work?frac(i,m)*100:0)+'%';
   txt('span',i.work?hm(i.a)+' 출근, '+hm(i.b)+' 퇴근'+(i.part<1?' (반차)':''):'');
@@ -365,7 +383,19 @@ $('ot').onclick=()=>{const on=lastP!=='over';dayDoc({ot:on,hadOt:true})};
 $('hide').onclick=()=>patch('set',{k:'set',hide:!S().hide});
 const mv=n=>{month0=new Date(month0.getFullYear(),month0.getMonth()+n,1);draw()};$('prev').onclick=()=>mv(-1);$('next').onclick=()=>mv(1);
 $('copy').onclick=async()=>{const t=$('rTitle').textContent+' 리포트\n'+[...$('rep').children,...$('lines').querySelectorAll('li:not(.dim)')].map(l=>[...l.children].map(c=>c.textContent).join(' ')).join('\n');try{await navigator.clipboard.writeText(t);toast('복사했어요')}catch{toast('복사하지 못했어요')}};
-$('art').onclick=()=>{talk++;const p=$('pet');p.classList.remove('poke');p.getBoundingClientRect();p.classList.add('poke');tick()};
+const poke=()=>{talk++;const p=$('pet');p.classList.remove('poke');p.getBoundingClientRect();p.classList.add('poke');tick()};
+addEventListener('pagehide',()=>$('memo').onblur());
+if(isPet){
+  /* 끌면 옮기고, 누르면 카드를 열고, 오른쪽 클릭은 메뉴. 투명한 곳은 클릭이 지나간다 */
+  let down=null,moved=false,over=null;
+  const hit=e=>{const t=document.elementFromPoint(e.clientX,e.clientY),on=!!down||!!t?.closest('#art *,#say,#plate');if(on!==over){over=on;desk.hit(on)}document.body.style.cursor=on?'pointer':''};
+  addEventListener('pointermove',e=>{hit(e);if(!down)return;if(!moved&&Math.hypot(e.screenX-down[0],e.screenY-down[1])<5)return;if(!moved){moved=true}desk.drag('move')});
+  addEventListener('pointerdown',e=>{if(e.button)return;down=[e.screenX,e.screenY];moved=false;document.body.setPointerCapture(e.pointerId);desk.drag('start')});
+  addEventListener('pointerup',e=>{if(e.button||!down)return;down=null;if(moved)desk.drag('end');else{poke();desk.open()}});
+  addEventListener('pointercancel',()=>{if(down&&moved)desk.drag('end');down=null});
+  addEventListener('contextmenu',e=>{e.preventDefault();desk.menu()});
+  setInterval(()=>{talk++;tick()},20000);
+}else $('art').onclick=poke;
 
 const FIELDS=[['name','비서 이름','text'],['start','출근','time'],['end','퇴근','time'],['ls','점심 시작','time'],['le','점심 끝','time'],['salary','한 달 실수령액 (원)','money'],['payday','월급날 (일)','number',1,31],['leave','올해 받은 연차 (일)','number',0,60],['lstart','연차가 새로 생기는 날 (월-일)','text']];
 $('fields').innerHTML=FIELDS.map(f=>`<label>${f[1]}<input id="s_${f[0]}" type="${f[2]==='money'?'text':f[2]}" ${f[2]==='money'?'inputmode="numeric" placeholder="예: 2,800,000"':''} ${f[4]?`min="${f[3]}" max="${f[4]}" step="${f[0]==='leave'?.5:1}"`:''}></label>`).join('');
@@ -375,9 +405,9 @@ $('pics').onchange=async e=>{
   if(f.size>10e6){e.target.value='';return toast('10MB보다 작은 그림을 골라 주세요')}
   try{pics[k]=await shrink(f)}catch{e.target.value='';return toast('열 수 없는 그림이에요')}
   showPics();e.target.value='';
-  try{await idb(o=>o.put(pics[k],k));toast('그림을 바꿨어요')}catch{toast('그림을 저장하지 못했어요. 창을 닫으면 사라져요.')}
+  try{await idb(o=>o.put(pics[k],k));ping();toast('그림을 바꿨어요')}catch{toast('그림을 저장하지 못했어요. 창을 닫으면 사라져요.')}
 };
-$('picR').onclick=async()=>{const old={...pics},save=()=>idb(o=>{o.clear();for(const k in pics)o.put(pics[k],k)}).catch(()=>{});for(const k in pics)delete pics[k];showPics();await save();toast('강아지가 돌아왔어요',()=>{Object.assign(pics,old);showPics();save()})};
+$('picR').onclick=async()=>{const old={...pics},save=()=>idb(o=>{o.clear();for(const k in pics)o.put(pics[k],k)}).then(ping,()=>{});for(const k in pics)delete pics[k];showPics();await save();toast('강아지가 돌아왔어요',()=>{Object.assign(pics,old);showPics();save()})};
 $('days').innerHTML=[1,2,3,4,5,6,0].map(d=>`<label><input type="checkbox" id="w${d}">${WD[d]}</label>`).join('');
 $('fields').onchange=e=>{
   const f=FIELDS.find(x=>'s_'+x[0]===e.target.id), s=S(); let v=e.target.value, bad='';
@@ -397,7 +427,7 @@ $('tR').onclick=()=>dayDoc({start:'',end:''});
 
 /* ---------- 항상 위에 뜨는 작은 카드 (크롬 · 엣지에서 파일로 열었을 때) ---------- */
 let pip=null;
-if('documentPictureInPicture'in window&&window.top===window){
+if('documentPictureInPicture'in window&&window.top===window&&!desk){
   $('pip').hidden=false;
   $('pip').onclick=async()=>{
     if(pip){pip.close();return}
