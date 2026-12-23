@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>도장이 비서</title>
-<meta name="claude:search" content="A Korean office-worker companion page: a cartoon seal pup at a desk counts down to the end of the workday and changes pose for work, lunch, overtime and days off. The person tracks to-dos, a memo, money earned today, payday, annual leave, D-days, public holidays and a one-line daily log. Navy, snow white and stamp red. Also: 퇴근 카운트다운, 월급 계산기, 연차 관리, desktop pet.">
+<meta name="claude:search" content="A Korean office-worker companion page: a cartoon seal pup at a desk counts down to the end of the workday and changes pose for work, lunch and days off, or shows the person's own picture. The person tracks to-dos, a memo, money earned today, payday, annual leave, D-days, public holidays and a one-line daily log. Navy, snow white and stamp red. Also: 퇴근 카운트다운, 월급 계산기, 연차 관리, desktop pet.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=Jua&display=swap">
 <style>
@@ -69,6 +69,8 @@ svg[data-p=work] .fl,svg[data-p=over] .fl{animation:ty .32s ease-in-out infinite
 @keyframes ty{to{transform:translateY(-6px)}}
 .snow g{animation:fall 9s linear infinite}@keyframes fall{from{transform:translateY(-260px)}to{transform:translateY(0)}}
 .poke{animation:po .45s ease}@keyframes po{40%{transform:translateY(-10px)}}
+svg[data-img="1"] #pet,svg[data-img="1"]>.s{display:none!important}
+.pics label{border:1px dashed var(--dim);border-radius:12px;padding:12px;background:var(--field);cursor:pointer}.pics img{display:block;width:100%;height:110px;object-fit:contain;margin-bottom:8px}.pics input{font-size:14px;padding:6px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @media(max-width:680px){header .in,main{grid-template-columns:minmax(0,1fr)}header .in{gap:0}#hero{padding-bottom:12px}main{gap:40px}.say{font-size:18px}}
 </style>
@@ -76,7 +78,7 @@ svg[data-p=work] .fl,svg[data-p=over] .fl{animation:ty .32s ease-in-out infinite
 <body>
 <header><div class="in">
   <div id="hero">
-    <h1>도장이 비서</h1>
+    <h1 id="title">도장이 비서</h1>
     <p id="today"></p>
     <p id="lead">불러오는 중이에요</p>
     <div id="count" class="big">--:--:--</div>
@@ -112,6 +114,7 @@ svg[data-p=work] .fl,svg[data-p=over] .fl{animation:ty .32s ease-in-out infinite
       <g class="s rest"><path d="M130 440C140 350 460 350 470 440Z" fill="#c92a2a"/><path d="M330 372C430 380 460 410 470 440H380Z" fill="#961c1c"/><text x="420" y="170" font-size="44" font-family="Jua,sans-serif" fill="#fff" stroke="#14395f" stroke-width="7" paint-order="stroke">Zzz</text></g>
       <g class="s bag"><path d="M440 352q0-32 32-32t32 32" fill="none" stroke="#5b3420" stroke-width="9"/><rect x="418" y="350" width="108" height="72" rx="10" fill="#9a5b34"/><path d="M418 378h108v44h-20V378Z" fill="#774223"/><rect x="462" y="370" width="20" height="16" rx="3" fill="#f4c95d"/><path d="M168 330q-70-40-76-88q42 0 96 56Z" fill="#dbe7ee"/></g>
       <g class="s luck"><path d="M96 352q-34 66 20 74h44q54-8 20-74Z" fill="#c92a2a"/><path d="M150 352h30q34 66-20 74h-22q34-20 12-74Z" fill="#961c1c"/><path d="M84 336q54 26 108 0l-14 26H98Z" fill="#f4c95d"/><text x="138" y="410" text-anchor="middle" font-size="34" font-family="Jua,sans-serif" fill="#f4c95d">복</text></g></g>
+      <image id="own" x="110" y="96" width="380" height="318" preserveAspectRatio="xMidYMax meet"/>
       <path d="M0 412h600v28H0Z" fill="#e2b37d"/><path d="M0 432h600v8H0Z" fill="#b98550"/>
       <g class="s work"><path d="M206 338h188l12 74H194Z" fill="#8199ac"/><path d="M344 338h50l12 74h-46Z" fill="#677f93"/><circle cx="300" cy="374" r="13" fill="#fff"/><path d="M180 406h240v10H180Z" fill="#c9d6e0"/>
         <path class="fl" d="M172 410q-14-50 22-58q24 10 20 58Z" fill="#dbe7ee"/><path class="fl fr" d="M428 410q14-50-22-58q-24 10-20 58Z" fill="#b4c9d6"/>
@@ -150,6 +153,9 @@ svg[data-p=work] .fl,svg[data-p=over] .fl{animation:ty .32s ease-in-out infinite
   <div class="f" id="fields"></div>
   <div class="days" id="days" role="group" aria-label="일하는 요일"></div>
   <div class="days"><label><input type="checkbox" id="s_season">눈 · 산타 모자 · 복주머니 꾸미기</label></div>
+  <h3>내 캐릭터 넣기</h3>
+  <p class="sm dim" style="margin-bottom:12px">가지고 있는 그림을 고르면 도장이 대신 나와요. 배경이 투명한 PNG나 움직이는 GIF가 잘 어울려요. 기본 그림 하나만 넣어도 되고, 그림은 이 기기의 브라우저에만 저장돼요.</p>
+  <div class="f pics" id="pics"></div><button id="picR" style="margin-top:12px" hidden>도장이로 되돌리기</button>
   <h3>오늘만 시간 바꾸기</h3><div class="row"><input type="time" id="tS" aria-label="오늘 출근"><span>부터</span><input type="time" id="tE" aria-label="오늘 퇴근"><span>까지</span><button id="tR">원래대로</button></div>
   <p class="sm dim" style="margin-top:20px">공휴일은 2027년까지 들어 있어요. 임시공휴일은 ‘회사 휴무’로 넣어 주세요. 오늘 번 돈은 월급을 그 달의 근무일로 나눈 어림값이에요. 야간에 자정을 넘기는 근무는 지원하지 않아요.</p>
 </div></section>
@@ -159,7 +165,7 @@ svg[data-p=work] .fl,svg[data-p=over] .fl{animation:ty .32s ease-in-out infinite
 {
 const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const HOL={"2026-01-01":"새해 첫날","2026-02-16":"설날 전날","2026-02-17":"설날","2026-02-18":"설날 다음날","2026-03-01":"삼일절","2026-03-02":"삼일절 대체공휴일","2026-05-01":"노동절","2026-05-05":"어린이날","2026-05-24":"부처님오신날","2026-05-25":"부처님오신날 대체공휴일","2026-06-03":"지방선거일","2026-06-06":"현충일","2026-07-17":"제헌절","2026-08-15":"광복절","2026-08-17":"광복절 대체공휴일","2026-09-24":"추석 전날","2026-09-25":"추석","2026-09-26":"추석 다음날","2026-10-03":"개천절","2026-10-05":"개천절 대체공휴일","2026-10-09":"한글날","2026-12-25":"성탄절","2027-01-01":"새해 첫날","2027-02-06":"설날 전날","2027-02-07":"설날","2027-02-08":"설날 다음날","2027-02-09":"설날 대체공휴일","2027-03-01":"삼일절","2027-05-01":"노동절","2027-05-03":"노동절 대체공휴일","2027-05-05":"어린이날","2027-05-13":"부처님오신날","2027-06-06":"현충일","2027-07-17":"제헌절","2027-07-19":"제헌절 대체공휴일","2027-08-15":"광복절","2027-08-16":"광복절 대체공휴일","2027-09-14":"추석 전날","2027-09-15":"추석","2027-09-16":"추석 다음날","2027-10-03":"개천절","2027-10-04":"개천절 대체공휴일","2027-10-09":"한글날","2027-10-11":"한글날 대체공휴일","2027-12-25":"성탄절","2027-12-27":"성탄절 대체공휴일"};
-const DEF={start:'09:00',end:'18:00',ls:'12:00',le:'13:00',days:[1,2,3,4,5],salary:0,payday:25,leave:15,lstart:'01-01',season:true,hide:false};
+const DEF={name:'도장이 비서',start:'09:00',end:'18:00',ls:'12:00',le:'13:00',days:[1,2,3,4,5],salary:0,payday:25,leave:15,lstart:'01-01',season:true,hide:false};
 const WD='일월화수목금토', KIND={full:'연차',am:'오전 반차',pm:'오후 반차',off:'회사 휴무',dday:'디데이'};
 const items=new Map(); let mode='', db=null, base='', ready=false;
 
@@ -244,6 +250,15 @@ async function connect(){
   }catch{clearTimeout(t);local()}
 }
 
+/* ---------- 내 캐릭터 그림: 이 기기의 IndexedDB 에만 둔다 ---------- */
+const pics={}, SLOT={work:'work',enter:'work',over:'work',lunch:'lunch',tired:'tired',off:'off',rest:'rest',before:'rest'};
+const PIC=[['work','기본 · 근무'],['lunch','점심'],['tired','퇴근 직전'],['off','퇴근'],['rest','쉬는 날']];
+const idb=fn=>new Promise((ok,no)=>{const q=indexedDB.open('dojangi-pics',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onerror=()=>no(q.error);q.onsuccess=()=>{const t=q.result.transaction('p','readwrite');fn(t.objectStore('p'));t.oncomplete=()=>{q.result.close();ok()};t.onerror=t.onabort=()=>{q.result.close();no(t.error)}}});
+function showPics(){for(const[k]of PIC){const e=$('v_'+k);e.hidden=!pics[k];if(pics[k])e.src=pics[k]}$('picR').hidden=!Object.keys(pics).length;tick()}
+const read=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+async function shrink(f){const u=await read(f),i=new Image();i.src=u;await i.decode();if(f.type==='image/gif'||(i.width<=900&&i.height<=900))return u;const k=900/Math.max(i.width,i.height),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/png')}
+async function loadPics(){try{await idb(o=>{o.openCursor().onsuccess=e=>{const c=e.target.result;if(c){pics[c.key]=c.value;c.continue()}}});showPics()}catch{}}
+
 /* ---------- 매초 바뀌는 것 ---------- */
 const TALK={enter:['벌써 출근이네','오늘도 도장 꾹!'],work:['차근차근 해요','물 한 잔 마셔요','어깨 한번 펴요','잘하고 있어요'],lunch:['점심시간!','꼭꼭 씹어 먹어요'],tired:['집에 가고 싶어요','조금만 더!'],over:['야근 중이에요…','얼른 끝내고 가요'],off:['퇴근이다!','오늘도 수고했어요'],rest:['쉬는 날이에요','푹 자요'],before:['아직 잘 시간이에요','조금만 더 잘래요']};
 let talk=0, lastP='', month0=null, cur='';
@@ -266,6 +281,7 @@ function tick(){
   const now=new Date(), v=view(now), s=S(), {i,m,p}=v;
   if(cur!==ymd(now)){const first=!cur;cur=ymd(now);month0=new Date(now.getFullYear(),now.getMonth(),1);if(!first&&ready)draw()}
   if(p!==lastP){lastP=p;talk=0}
+  txt('title',s.name);
   txt('today',now.getFullYear()+'년 '+nice(now)); txt('lead',v.lead); txt('count',v.count);
   $('prog').style.width=(i.work?frac(i,m)*100:0)+'%';
   txt('span',i.work?hm(i.a)+' 출근, '+hm(i.b)+' 퇴근'+(i.part<1?' (반차)':''):'');
@@ -273,6 +289,7 @@ function tick(){
   const md=ymd(now).slice(5), art=$('art');
   art.dataset.p=p; art.dataset.snow=s.season&&(md>='12-21'||md<='01-01')?1:0;
   art.dataset.s=!s.season?'':/^12-2[45]$/.test(md)?'santa':/^(12-31|01-01)$/.test(md)?'luck':'';
+  const own=pics[SLOT[p]]||pics.work||''; art.dataset.img=own?1:0; if($('own').getAttribute('href')!==own)$('own').setAttribute('href',own);
   const h=m/60, sky=h<6||h>=19.5?['#0b1c38','#2b4a74']:h<8?['#f0a889','#fbe3c4']:h>=17?['#e8785a','#f9cf9c']:['#7fc4ea','#d9f0fa'];
   $('sk1').setAttribute('stop-color',sky[0]);$('sk2').setAttribute('stop-color',sky[1]);
   $('ot').hidden=!(ready&&(p==='off'||p==='over')); txt('ot',p==='over'?'야근 끝, 퇴근하기':'야근 시작');
@@ -346,14 +363,24 @@ const mv=n=>{month0=new Date(month0.getFullYear(),month0.getMonth()+n,1);draw()}
 $('copy').onclick=async()=>{const t=$('rTitle').textContent+' 리포트\n'+[...$('rep').children,...$('lines').querySelectorAll('li:not(.dim)')].map(l=>[...l.children].map(c=>c.textContent).join(' ')).join('\n');try{await navigator.clipboard.writeText(t);toast('복사했어요')}catch{toast('복사하지 못했어요')}};
 $('art').onclick=()=>{talk++;const p=$('pet');p.classList.remove('poke');p.getBoundingClientRect();p.classList.add('poke');tick()};
 
-const FIELDS=[['start','출근','time'],['end','퇴근','time'],['ls','점심 시작','time'],['le','점심 끝','time'],['salary','한 달 실수령액 (원)','money'],['payday','월급날 (일)','number',1,31],['leave','올해 받은 연차 (일)','number',0,60],['lstart','연차가 새로 생기는 날 (월-일)','text']];
+const FIELDS=[['name','비서 이름','text'],['start','출근','time'],['end','퇴근','time'],['ls','점심 시작','time'],['le','점심 끝','time'],['salary','한 달 실수령액 (원)','money'],['payday','월급날 (일)','number',1,31],['leave','올해 받은 연차 (일)','number',0,60],['lstart','연차가 새로 생기는 날 (월-일)','text']];
 $('fields').innerHTML=FIELDS.map(f=>`<label>${f[1]}<input id="s_${f[0]}" type="${f[2]==='money'?'text':f[2]}" ${f[2]==='money'?'inputmode="numeric" placeholder="예: 2,800,000"':''} ${f[4]?`min="${f[3]}" max="${f[4]}" step="${f[0]==='leave'?.5:1}"`:''}></label>`).join('');
+$('pics').innerHTML=PIC.map(([k,n])=>`<label><img id="v_${k}" alt="" hidden>${n}<input type="file" id="i_${k}" data-k="${k}" accept="image/png,image/jpeg,image/gif,image/webp"></label>`).join('');
+$('pics').onchange=async e=>{
+  const f=e.target.files[0],k=e.target.dataset.k;if(!f)return;
+  if(f.size>10e6){e.target.value='';return toast('10MB보다 작은 그림을 골라 주세요')}
+  try{pics[k]=await shrink(f)}catch{e.target.value='';return toast('열 수 없는 그림이에요')}
+  showPics();e.target.value='';
+  try{await idb(o=>o.put(pics[k],k));toast('그림을 바꿨어요')}catch{toast('그림을 저장하지 못했어요. 창을 닫으면 사라져요.')}
+};
+$('picR').onclick=async()=>{const old={...pics},save=()=>idb(o=>{o.clear();for(const k in pics)o.put(pics[k],k)}).catch(()=>{});for(const k in pics)delete pics[k];showPics();await save();toast('도장이가 돌아왔어요',()=>{Object.assign(pics,old);showPics();save()})};
 $('days').innerHTML=[1,2,3,4,5,6,0].map(d=>`<label><input type="checkbox" id="w${d}">${WD[d]}</label>`).join('');
 $('fields').onchange=e=>{
   const f=FIELDS.find(x=>'s_'+x[0]===e.target.id), s=S(); let v=e.target.value, bad='';
   if(f[2]==='money')v=Math.min(1e10,+v.replace(/\D/g,''));
   else if(f[2]==='number'){v=+v;if(e.target.value===''||v<f[3]||v>f[4])bad=f[3]+'에서 '+f[4]+' 사이로 적어 주세요'}
   else if(f[0]==='lstart'){const q=/^(\d{1,2})\D(\d{1,2})$/.exec(v.trim());if(!q||q[1]<1||q[1]>12||q[2]<1||q[2]>31)bad='03-15처럼 적어 주세요';else v=p2(+q[1])+'-'+p2(+q[2])}
+  else if(f[0]==='name')v=v.trim().slice(0,20)||DEF.name;
   else if(!v)bad='시간을 적어 주세요';
   else{const n={...s,[f[0]]:v};if(min(n.end)<=min(n.start))bad='퇴근은 출근보다 늦어야 해요'}
   if(bad){toast(bad);e.target.blur();draw();return}
@@ -380,7 +407,7 @@ if('documentPictureInPicture'in window&&window.top===window){
 }
 function drawPip(v){
   const q=i=>pip.document.getElementById(i), a=pip.document.querySelector('svg'), set=(i,t)=>{if(q(i).textContent!==t)q(i).textContent=t};
-  Object.assign(a.dataset,{...$('art').dataset}); set('l',v.lead);set('c',v.count);set('e',S().salary?'오늘 번 돈 '+$('earn').textContent:'');
+  Object.assign(a.dataset,{...$('art').dataset}); const im=a.querySelector('image'),hr=$('own').getAttribute('href')||'';if(im.getAttribute('href')!==hr)im.setAttribute('href',hr);set('l',v.lead);set('c',v.count);set('e',S().salary?'오늘 번 돈 '+$('earn').textContent:'');
   const h=sorted().filter(x=>x.st!=='done').slice(0,3).map(x=>`<li><button class="st" style="color:#10243c;background:#fff" data-id="${esc(x.id)}">끝내기</button><span>${esc(x.text)}</span></li>`).join('');
   if(q('t')._h!==h){q('t')._h=h;q('t').innerHTML=h}
 }
@@ -388,7 +415,7 @@ function drawPip(v){
 $('flakes').innerHTML=Array.from({length:44},(_,n)=>{const x=66+(n*97)%468,y=34+(n*61)%250,r=2+n%4;return`<circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x}" cy="${y+260}" r="${r}"/>`}).join('');
 $('dDate').value=ymd(add(new Date(),1));
 const DRAFT=['newTodo','dKind','dDate','dName'];
-const boot=d=>{for(const k of DRAFT)if(d?.[k])$(k).value=d[k];tick();setInterval(tick,1000);connect()};
+const boot=d=>{for(const k of DRAFT)if(d?.[k])$(k).value=d[k];tick();setInterval(tick,1000);loadPics();connect()};
 window.claude?.hot?.snapshot?.(()=>Object.fromEntries(DRAFT.map(k=>[k,$(k).value])));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
