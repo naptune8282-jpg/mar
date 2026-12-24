@@ -1,0 +1,44 @@
+{
+  "name": "my-work-secretary",
+  "productName": "내 비서",
+  "version": "1.0.0",
+  "description": "퇴근 카운트다운, 할 일, 월급, 연차를 챙겨 주는 바탕화면 비서",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "prepare-app": "node prepare.js",
+    "start": "node prepare.js && electron .",
+    "build": "node prepare.js && node build-win.js"
+  },
+  "build": {
+    "appId": "kr.my.worksecretary",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**"
+    ],
+    "electronLanguages": [
+      "ko",
+      "en-US"
+    ],
+    "win": {
+      "icon": "icon.png",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "MySecretary-Setup-${version}.exe",
+      "shortcutName": "내 비서"
+    },
+    "publish": null
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-sans-kr": "^5.3.1",
+    "@fontsource/jua": "^5.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

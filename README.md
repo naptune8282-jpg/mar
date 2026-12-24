@@ -39,3 +39,13 @@ npm run build   # dist/PuppySecretary-Setup-1.0.0.exe
 ```
 
 내용은 그 PC에만 저장되고, 앱은 인터넷 요청을 모두 막습니다.
+
+# 내 비서
+
+`my-secretary/` 는 주 단위 근무(40시간·32시간)에 맞춘 별도의 바탕화면 앱입니다. 출근 시간을 적으면 이번 주에 남은 근무 시간을 보여 주고, 캐릭터 그림은 앱 안에서 직접 넣습니다. 그림은 저장소에 넣지 않습니다.
+
+```
+cd my-secretary/desktop
+npm install
+npm run build   # dist/MySecretary-Setup-1.0.0.exe
+```
